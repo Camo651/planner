@@ -1,0 +1,39 @@
+{
+  "name": "planner",
+  "private": true,
+  "workspaces": [
+    "planner-common",
+    "planner-db",
+    "planner-connectors",
+    "planner-api",
+    "planner-worker",
+    "planner-ui"
+  ],
+  "scripts": {
+    "start": "node ./scripts/stop-dev.mjs && concurrently --kill-others-on-fail --handle-input --names build,api,worker,ui -c blue,cyan,magenta,green \"npm run build-watch\" \"npm run start:api\" \"npm run start:worker\" \"npm run start:ui\"",
+    "stop:dev": "node ./scripts/stop-dev.mjs",
+    "start:api": "cd planner-api && npm run start",
+    "start:worker": "cd planner-worker && npm run start",
+    "start:ui": "cd planner-ui && npm run dev",
+    "infra:start": "docker compose -f docker-compose.dev.yml up -d",
+    "infra:stop": "docker compose -f docker-compose.dev.yml down",
+    "build-watch": "concurrently \"npm run build:common\" \"npm run build:db\"",
+    "build:common": "cd planner-common && npm run build:watch",
+    "build:db": "cd planner-db && npm run build:watch",
+    "build:common:once": "cd planner-common && npm run build",
+    "build:db:once": "cd planner-db && npm run build",
+    "build:ui": "cd planner-ui && npm run build",
+    "build:all": "npm run build:common:once && npm run build:db:once && npm run build --workspaces --if-present",
+    "migrate:db": "cd planner-db && npm run migrate:up",
+    "db:studio": "npm run studio -w @planner/db",
+    "compose:up": "docker compose up -d",
+    "compose:down": "docker compose down",
+    "postinstall": "node ./scripts/postinstall.mjs",
+    "lint": "npm run lint --workspaces --if-present",
+    "test": "npm run test --workspaces --if-present"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.0",
+    "prettier": "^3.5.3"
+  }
+}

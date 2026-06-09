@@ -1,0 +1,28 @@
+{
+  "name": "@planner/api",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "tsx watch src/index.ts",
+    "start:prod": "node dist/index.js",
+    "build": "tsc",
+    "lint": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@planner/common": "*",
+    "@planner/connectors": "*",
+    "@planner/db": "*",
+    "bullmq": "^5.34.10",
+    "cors": "^2.8.5",
+    "express": "^4.21.1",
+    "ioredis": "^5.4.2",
+    "tsx": "^4.19.2"
+  },
+  "devDependencies": {
+    "@types/cors": "^2.8.17",
+    "@types/express": "^5.0.0",
+    "@types/node": "^22.10.2",
+    "typescript": "^5.6.3"
+  }
+}
